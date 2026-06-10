@@ -38,6 +38,10 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-noreply@cyclemotors.com.br}
       MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
+      WHATSAPP_ENABLED: ${WHATSAPP_ENABLED:-false}
+      WHATSAPP_API_URL: ${WHATSAPP_API_URL:-http://localhost:8081}
+      WHATSAPP_API_KEY: ${WHATSAPP_API_KEY:-}
+      WHATSAPP_INSTANCE: ${WHATSAPP_INSTANCE:-cyclemotors}
     ports:
       - "8090:8080"
     depends_on:

@@ -1,6 +1,7 @@
 package com.cyclemotors.erp.interfaces.rest;
 
 import com.cyclemotors.erp.infrastructure.email.EmailService;
+import com.cyclemotors.erp.infrastructure.whatsapp.WhatsAppService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -18,10 +19,12 @@ public class LembreteController {
 
     private final JdbcTemplate jdbc;
     private final EmailService emailService;
+    private final WhatsAppService whatsAppService;
 
-    public LembreteController(JdbcTemplate jdbc, EmailService emailService) {
-        this.jdbc         = jdbc;
-        this.emailService = emailService;
+    public LembreteController(JdbcTemplate jdbc, EmailService emailService, WhatsAppService whatsAppService) {
+        this.jdbc            = jdbc;
+        this.emailService    = emailService;
+        this.whatsAppService = whatsAppService;
     }
 
     // ── CRUD ───────────────────────────────────────────────────────────────────
@@ -115,7 +118,7 @@ public class LembreteController {
         var vencidos = jdbc.queryForList(
             "SELECT l.id, l.moto_id, l.tipo_servico, l.proxima_data, l.proximo_km, " +
             "       m.marca, m.modelo, m.placa, m.km_atual, " +
-            "       c.nome AS cliente_nome, u.email AS cliente_email " +
+            "       c.nome AS cliente_nome, c.telefone AS cliente_telefone, u.email AS cliente_email " +
             "FROM lembretes_preventivos l " +
             "JOIN motos m ON m.id = l.moto_id " +
             "JOIN clientes c ON c.id = m.cliente_id " +
@@ -125,15 +128,20 @@ public class LembreteController {
             "   OR (l.proximo_km IS NOT NULL AND m.km_atual >= l.proximo_km - 500))");
 
         for (var row : vencidos) {
-            var lembreteId   = row.get("id").toString();
-            var clienteEmail = (String) row.get("cliente_email");
-            var clienteNome  = (String) row.get("cliente_nome");
-            var tipo         = (String) row.get("tipo_servico");
-            var marca        = (String) row.get("marca");
-            var modelo       = (String) row.get("modelo");
+            var lembreteId      = row.get("id").toString();
+            var clienteEmail    = (String) row.get("cliente_email");
+            var clienteNome     = (String) row.get("cliente_nome");
+            var clienteTelefone = (String) row.get("cliente_telefone");
+            var tipo            = (String) row.get("tipo_servico");
+            var marca           = (String) row.get("marca");
+            var modelo          = (String) row.get("modelo");
+            var moto            = marca + " " + modelo;
 
             try {
-                emailService.enviarLembrete(clienteEmail, clienteNome, marca + " " + modelo, tipo);
+                emailService.enviarLembrete(clienteEmail, clienteNome, moto, tipo);
+                if (clienteTelefone != null && !clienteTelefone.isBlank()) {
+                    whatsAppService.enviarLembrete(clienteTelefone, clienteNome, moto, tipo);
+                }
                 jdbc.update("UPDATE lembretes_preventivos SET notificado=TRUE WHERE id=?",
                         UUID.fromString(lembreteId));
             } catch (Exception ignored) {}
