@@ -35,6 +35,14 @@ public class AtualizarStatusUseCase {
         var os = repository.findById(osId)
                 .orElseThrow(() -> new IllegalArgumentException("OS nao encontrada: " + osId));
 
+        // Idempotente: se a OS ja esta no status solicitado (ex.: UI desatualizada apos
+        // o diagnostico ja ter movido a OS para AGUARDANDO_APROVACAO automaticamente),
+        // nao tenta repetir a transicao nem disparar notificacoes - apenas retorna o estado atual.
+        // ABERTA fica de fora pois nao e um status alvo suportado por esta operacao.
+        if (novoStatus != StatusOrdemServico.ABERTA && os.getStatus() == novoStatus) {
+            return OrdemServicoMapper.toResponse(os);
+        }
+
         switch (novoStatus) {
             case EM_ANALISE           -> os.iniciarAnalise();
             case AGUARDANDO_APROVACAO -> os.aguardarAprovacao();

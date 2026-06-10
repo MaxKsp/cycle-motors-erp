@@ -9,8 +9,11 @@ import org.w3c.dom.NodeList;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,8 +23,24 @@ import java.util.Map;
 @RequestMapping("/api/noticias")
 public class NoticiasController {
 
-    private static final String RSS =
-            "https://news.google.com/rss/search?q=motocicleta+moto&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+    // Foco em meio automotivo (motos/carros: lançamentos, mercado, tecnologia)
+    // excluindo termos que costumam trazer manchetes de tragédias/policiais.
+    private static final String QUERY =
+            "(motos OR motocicletas OR motociclismo OR carros OR automóveis) " +
+            "(lançamento OR lançamentos OR mercado OR indústria OR novidades OR tecnologia OR vendas OR review OR teste) " +
+            "-acidente -acidentes -morte -morreu -morre -atropelou -atropelamento -roubo -roubou " +
+            "-furto -furtou -assalto -polícia -policia -trânsito -prisão -preso -tragédia -crime";
+
+    private static final String RSS = buildUrl();
+
+    private static String buildUrl() {
+        try {
+            String q = URLEncoder.encode(QUERY, StandardCharsets.UTF_8.name());
+            return "https://news.google.com/rss/search?q=" + q + "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+        } catch (UnsupportedEncodingException e) {
+            return "https://news.google.com/rss/search?q=motos+mercado&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+        }
+    }
 
     @GetMapping
     public ResponseEntity<List<Map<String, String>>> listar() {

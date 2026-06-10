@@ -63,7 +63,12 @@ export function OSDetalhe() {
 
   const avancarMutation = useMutation({
     mutationFn: (status: StatusOS) => osService.atualizarStatus(id!, status),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['os-admin', id] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['os-admin', id] })
+      qc.invalidateQueries({ queryKey: ['os-historico', id] })
+      qc.invalidateQueries({ queryKey: ['ordens-todas'] })
+    },
+    onError: (e: any) => alert(e.response?.data?.mensagem || 'Nao foi possivel avancar o status da OS'),
   })
 
   const adicionarServicoMutation = useMutation({

@@ -34,6 +34,7 @@ class OrdemServicoTest {
     void devePercorrerFluxoCompleto() {
         var os = novaOS();
         os.iniciarAnalise();
+        os.aguardarAprovacao();
         os.aprovar();
         os.iniciarExecucao();
         os.finalizar();
@@ -55,6 +56,7 @@ class OrdemServicoTest {
     void naoDeveCancelarOsEntregue() {
         var os = novaOS();
         os.iniciarAnalise();
+        os.aguardarAprovacao();
         os.aprovar();
         os.iniciarExecucao();
         os.finalizar();

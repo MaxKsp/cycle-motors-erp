@@ -108,4 +108,22 @@ class AtualizarStatusUseCaseTest {
 
         verify(repository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("deve ser idempotente quando OS ja esta no status solicitado (ex.: AGUARDANDO_APROVACAO)")
+    void deveSerIdempotenteQuandoJaNoStatusSolicitado() {
+        var osId = UUID.randomUUID();
+        var os = new OrdemServico(UUID.randomUUID(), UUID.randomUUID(), "Barulho no motor");
+        os.iniciarAnalise();
+        os.registrarDiagnostico("Pastilha de freio gasta", UUID.randomUUID());
+        // diagnostico ja moveu a OS para AGUARDANDO_APROVACAO automaticamente
+
+        when(repository.findById(osId)).thenReturn(Optional.of(os));
+
+        var resultado = useCase.execute(osId, StatusOrdemServico.AGUARDANDO_APROVACAO);
+
+        assertThat(resultado.status()).isEqualTo(StatusOrdemServico.AGUARDANDO_APROVACAO);
+        verify(repository, never()).save(any());
+        verifyNoInteractions(emailService, whatsAppService);
+    }
 }

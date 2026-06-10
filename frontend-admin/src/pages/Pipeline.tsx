@@ -52,6 +52,7 @@ export function Pipeline() {
     mutationFn: ({ id, status }: { id: string; status: StatusOS }) =>
       osService.atualizarStatus(id, status),
     onMutate: ({ id }) => setAtualizando(id),
+    onError: (e: any) => alert(e.response?.data?.mensagem || 'Nao foi possivel avancar o status da OS'),
     onSettled: () => { setAtualizando(null); qc.invalidateQueries({ queryKey: ['ordens-todas'] }) },
   })
 

@@ -27,8 +27,8 @@ public class AtribuirMecanicoUseCase {
         // Conta quantas OS ativas o mecânico já tem (excluindo a atual)
         long fila = repository.countAtivasByMecanicoId(mecanicoId);
 
-        // Prazo = hoje + fila*1dia + buffer mínimo
-        long diasEspera = Math.max(DIAS_MINIMO, fila * DIAS_POR_OS + DIAS_BUFFER);
+        // Prazo = mínimo (D+1) + buffer (1 dia) + 1 dia extra para cada OS na fila além da primeira
+        long diasEspera = DIAS_MINIMO + DIAS_BUFFER + Math.max(0, fila - 1) * DIAS_POR_OS;
         var prazoSugerido = LocalDate.now().plusDays(diasEspera);
 
         os.definirPrevisaoEntrega(prazoSugerido);
@@ -48,7 +48,7 @@ public class AtribuirMecanicoUseCase {
      */
     public LocalDate prazoSugerido(UUID mecanicoId) {
         long fila = repository.countAtivasByMecanicoId(mecanicoId);
-        long dias = Math.max(DIAS_MINIMO, fila * DIAS_POR_OS + DIAS_BUFFER);
+        long dias = DIAS_MINIMO + DIAS_BUFFER + Math.max(0, fila - 1) * DIAS_POR_OS;
         return LocalDate.now().plusDays(dias);
     }
 }
