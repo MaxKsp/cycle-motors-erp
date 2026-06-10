@@ -1,0 +1,66 @@
+# ──────────────────────────────────────────────
+#  Java / Maven
+# ──────────────────────────────────────────────
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+
+# ──────────────────────────────────────────────
+#  Node / Frontend
+# ──────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend-admin/node_modules/
+frontend/dist/
+frontend-admin/dist/
+frontend/dist-ssr/
+frontend-admin/dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ──────────────────────────────────────────────
+#  Docker / Dados
+# ──────────────────────────────────────────────
+pgdata/
+docker-volumes/
+
+# ──────────────────────────────────────────────
+#  Ambiente / Segredos
+# ──────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+
+# ──────────────────────────────────────────────
+#  IDEs e Editores
+# ──────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.iml
+
+# ──────────────────────────────────────────────
+#  OS
+# ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ──────────────────────────────────────────────
+#  Logs
+# ──────────────────────────────────────────────
+*.log
+logs/

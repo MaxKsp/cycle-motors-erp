@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tokens de Tema ─────────────────────────────────────────────────────── */
+:root {
+  /* Light mode */
+  --c-bg:         244 244 245;
+  --c-surface:    255 255 255;
+  --c-surface2:   240 240 241;
+  --c-border:     228 228 231;
+  --c-text:       9 9 11;
+  --c-text-muted: 113 113 122;
+  --c-card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+.dark {
+  --c-bg:         13 13 13;
+  --c-surface:    20 20 20;
+  --c-surface2:   30 30 30;
+  --c-border:     42 42 42;
+  --c-text:       250 250 250;
+  --c-text-muted: 113 113 122;
+  --c-card-shadow: none;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+  html { @apply antialiased; }
+  body { @apply bg-preto text-texto font-sans transition-colors duration-200; }
+
+  ::-webkit-scrollbar       { @apply w-1.5; }
+  ::-webkit-scrollbar-track { @apply bg-preto-light; }
+  ::-webkit-scrollbar-thumb { @apply bg-preto-muted rounded-full; }
+}
+
+/* ── Componentes ────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Botões */
+  .btn-primary {
+    @apply bg-vermelho hover:bg-vermelho-light active:bg-vermelho-dark text-white font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-150 flex items-center gap-2
+           disabled:opacity-40 disabled:cursor-not-allowed shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-preto-light hover:bg-preto-muted text-texto font-medium px-5 py-2.5 rounded-xl
+           border border-borda transition-all duration-150 flex items-center gap-2
+           disabled:opacity-40 shadow-sm;
+  }
+  .btn-ghost {
+    @apply text-subtexto hover:text-texto hover:bg-preto-muted px-3 py-2 rounded-xl
+           transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-900/20 hover:bg-red-900/30 text-red-400 border border-red-800/40
+           font-medium px-5 py-2.5 rounded-xl transition-all duration-150 flex items-center gap-2;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-preto-light border border-borda rounded-2xl p-5 shadow-card;
+  }
+  .card-sm {
+    @apply bg-preto-light border border-borda rounded-xl p-4 shadow-card;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-preto-muted border border-borda focus:border-dourado focus:ring-1 focus:ring-dourado/30
+           text-texto placeholder-subtexto rounded-xl px-4 py-2.5 outline-none
+           transition-all duration-150 text-sm;
+  }
+  .input-error {
+    @apply border-vermelho focus:border-vermelho focus:ring-1 focus:ring-vermelho/30;
+  }
+  .label {
+    @apply block text-sm font-medium text-subtexto mb-1.5;
+  }
+  .label-required::after {
+    content: ' *';
+    @apply text-vermelho;
+  }
+
+  /* Badges de status */
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-aberta        { @apply bg-blue-500/15 text-blue-400 border border-blue-500/30; }
+  .badge-em_analise    { @apply bg-yellow-500/15 text-yellow-400 border border-yellow-500/30; }
+  .badge-aguardando    { @apply bg-orange-500/15 text-orange-400 border border-orange-500/30; }
+  .badge-aprovada      { @apply bg-green-500/15 text-green-400 border border-green-500/30; }
+  .badge-em_execucao   { @apply bg-purple-500/15 text-purple-400 border border-purple-500/30; }
+  .badge-finalizada    { @apply bg-teal-500/15 text-teal-400 border border-teal-500/30; }
+  .badge-entregue      { @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30; }
+  .badge-cancelada     { @apply bg-red-500/15 text-red-400 border border-red-500/30; }
+
+  /* Status steps */
+  .step-done    { @apply bg-dourado text-white; }
+  .step-current { @apply bg-vermelho text-white ring-4 ring-vermelho/20; }
+  .step-todo    { @apply bg-preto-muted text-subtexto; }
+
+  /* Misc */
+  .divider { @apply border-t border-borda my-4; }
+  .section-title { @apply text-xs font-semibold uppercase tracking-widest text-subtexto mb-3; }
+}
