@@ -11,3 +11,6 @@ EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
 
 # teste de pull request
+# teste de pull request
+# teste de pull request
+# teste de pull request
