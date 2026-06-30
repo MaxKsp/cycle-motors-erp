@@ -13,7 +13,7 @@
 
 ## ✨ Funcionalidades
 
-### Portal do Cliente (`localhost:3000`)
+### Portal do Cliente
 - Acompanhamento de ordens de serviço em tempo real (SSE)
 - Aprovação e reprovação de orçamentos online
 - Histórico completo de manutenções por moto
@@ -23,7 +23,7 @@
 - PWA — instalável no celular como app nativo
 - Solicitação de prévia de serviços
 
-### Portal Administrativo (`localhost:3001`)
+### Portal Administrativo
 - **Pipeline Kanban** de ordens de serviço com esteira de status
 - Agenda visual de OS por data
 - Gestão completa de peças e estoque
