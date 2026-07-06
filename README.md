@@ -61,9 +61,9 @@ cycle-motors-erp/
 └── .env.example
 ```
 
-**Padrão Arquitetural:** Hexagonal (Ports & Adapters)  
-**Banco de Dados:** PostgreSQL 16 com migrações Flyway  
-**Design System:** CSS Variables dark/light mode customizado  
+**Padrão Arquitetural:** Hexagonal (Ports & Adapters)
+**Banco de Dados:** PostgreSQL 16 com migrações Flyway
+**Design System:** CSS Variables dark/light mode customizado
 
 ---
 
@@ -76,7 +76,7 @@ cycle-motors-erp/
 
 ```bash
 # Clone o repositório
-git clone https://github.com/SEU_USUARIO/cycle-motors-erp.git
+git clone https://github.com/MaxKsp/cycle-motors-erp.git
 cd cycle-motors-erp
 
 # Configure as variáveis de ambiente
@@ -154,6 +154,6 @@ MAIL_PASSWORD=sua-senha-de-app
 
 ## 👨‍💻 Desenvolvido por
 
-**Max Keller** — [max@ezsoft.com.br](mailto:max@ezsoft.com.br)
+**Max Keller** — [maxkiller209@gmail.com](mailto:maxkiller209@gmail.com) · [LinkedIn](https://www.linkedin.com/in/max-keller-8a4040230/)
 
-Projeto desenvolvido como portfólio de desenvolvimento full stack, demonstrando arquitetura limpa, integração de APIs externas e desenvolvimento de produto do zero.
+Projeto desenvolvido como portfólio de desenvolvimento full stack, demonstrando arquitetura limpa (padrão hexagonal), integração de APIs externas e desenvolvimento de produto do zero — do domínio ao deploy containerizado.
